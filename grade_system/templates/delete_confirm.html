@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Student - Student Grade Management System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-trash"></i> Delete Student</h1>
+        <p>Confirm deletion of student record.</p>
+    </div>
+</div>
+
+<section class="delete-section">
+    <div class="container">
+        <div class="delete-confirm">
+            <div class="warning-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h2>Are you sure?</h2>
+            <p>You are about to delete the student record for <strong>{{ student.name }}</strong> (Roll No: {{ student.roll_number }}).</p>
+            <p class="warning-text">This action cannot be undone.</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-danger"><i class="fas fa-trash"></i> Yes, Delete</button>
+                    <a href="{% url 'student_detail' student.pk %}" class="btn btn-secondary"><i class="fas fa-times"></i> Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

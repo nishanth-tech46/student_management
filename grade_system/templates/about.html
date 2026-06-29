@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}About - Student Grade Management System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-info-circle"></i> About</h1>
+        <p>Learn more about the Student Grade Management System.</p>
+    </div>
+</div>
+
+<section class="about-section">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-card">
+                <h2><i class="fas fa-graduation-cap"></i> Our Mission</h2>
+                <p>To provide educational institutions with a modern, efficient, and user-friendly platform for managing student grades and tracking academic performance.</p>
+            </div>
+            <div class="about-card">
+                <h2><i class="fas fa-code"></i> Technology Stack</h2>
+                <p>Built with Django framework, Python, HTML5, CSS3, and JavaScript. Features include automatic grade calculation, responsive design, and database-powered data management.</p>
+            </div>
+            <div class="about-card">
+                <h2><i class="fas fa-star"></i> Key Features</h2>
+                <ul>
+                    <li>Automatic grade calculation based on predefined criteria</li>
+                    <li>Comprehensive student management (CRUD operations)</li>
+                    <li>Advanced search and filtering capabilities</li>
+                    <li>Interactive dashboard with statistics</li>
+                    <li>Responsive design for all devices</li>
+                    <li>Admin panel for advanced management</li>
+                </ul>
+            </div>
+            <div class="about-card">
+                <h2><i class="fas fa-chart-bar"></i> Grade Criteria</h2>
+                <ul>
+                    <li>90-100: A+</li>
+                    <li>80-89: A</li>
+                    <li>70-79: B</li>
+                    <li>60-69: C</li>
+                    <li>50-59: D</li>
+                    <li>Below 50: Fail</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

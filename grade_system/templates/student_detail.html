@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ student.name }} - Student Grade Management System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <a href="{% url 'student_list' %}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Students</a>
+        <h1><i class="fas fa-user"></i> Student Details</h1>
+    </div>
+</div>
+
+<section class="student-detail">
+    <div class="container">
+        <div class="detail-grid">
+            <div class="detail-card">
+                <div class="student-header">
+                    <div class="student-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="student-info">
+                        <h2>{{ student.name }}</h2>
+                        <p><i class="fas fa-id-card"></i> Roll Number: {{ student.roll_number }}</p>
+                        <p><i class="fas fa-building"></i> Department: {{ student.department }}</p>
+                        <p><i class="fas fa-calendar"></i> Added: {{ student.created_at|date:"F d, Y" }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h3><i class="fas fa-book"></i> Subject Marks</h3>
+                <div class="subject-marks">
+                    <div class="subject-mark">
+                        <label>Subject 1</label>
+                        <span>{{ student.subject1 }}</span>
+                    </div>
+                    <div class="subject-mark">
+                        <label>Subject 2</label>
+                        <span>{{ student.subject2 }}</span>
+                    </div>
+                    <div class="subject-mark">
+                        <label>Subject 3</label>
+                        <span>{{ student.subject3 }}</span>
+                    </div>
+                    <div class="subject-mark">
+                        <label>Subject 4</label>
+                        <span>{{ student.subject4 }}</span>
+                    </div>
+                    <div class="subject-mark">
+                        <label>Subject 5</label>
+                        <span>{{ student.subject5 }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h3><i class="fas fa-chart-line"></i> Performance Summary</h3>
+                <div class="performance-grid">
+                    <div class="performance-item">
+                        <label>Total Marks</label>
+                        <span>{{ student.total }}</span>
+                    </div>
+                    <div class="performance-item">
+                        <label>Average</label>
+                        <span>{{ student.average|floatformat:2 }}%</span>
+                    </div>
+                    <div class="performance-item">
+                        <label>Grade</label>
+                        <span class="grade grade-{{ student.grade|lower }}">{{ student.grade }}</span>
+                    </div>
+                    <div class="performance-item">
+                        <label>Status</label>
+                        <span class="status status-{{ student.status|lower }}">{{ student.status }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-actions">
+            <a href="{% url 'edit_student' student.pk %}" class="btn btn-primary"><i class="fas fa-edit"></i> Edit Student</a>
+            <a href="{% url 'delete_student' student.pk %}" class="btn btn-danger"><i class="fas fa-trash"></i> Delete Student</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Grade Management System{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>GradeMaster</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{% url 'home' %}" class="{% if request.path == '/' %}active{% endif %}"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="{% url 'dashboard' %}" class="{% if 'dashboard' in request.path %}active{% endif %}"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+                <li><a href="{% url 'student_list' %}" class="{% if 'students' in request.path %}active{% endif %}"><i class="fas fa-users"></i> Students</a></li>
+                <li><a href="{% url 'add_student' %}" class="{% if 'add' in request.path %}active{% endif %}"><i class="fas fa-user-plus"></i> Add Student</a></li>
+                <li><a href="{% url 'about' %}" class="{% if 'about' in request.path %}active{% endif %}"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="{% url 'contact' %}" class="{% if 'contact' in request.path %}active{% endif %}"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+            <button class="mobile-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        <i class="fas {% if message.tags == 'success' %}fa-check-circle{% elif message.tags == 'error' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-graduation-cap"></i> GradeMaster</h3>
+                    <p>A modern Student Grade Management System built with Django.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                        <li><a href="{% url 'student_list' %}">Students</a></li>
+                        <li><a href="{% url 'add_student' %}">Add Student</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Admin</h3>
+                    <ul>
+                        <li><a href="/admin/">Admin Panel</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Student Grade Management System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    {% load static %}
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
